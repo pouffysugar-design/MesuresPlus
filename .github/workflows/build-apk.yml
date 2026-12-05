@@ -25,7 +25,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: unzip MesuresPlus-projet-Android.zip
+        run: unzip MesuresPlus-projet-Android-1.zip
 
       - name: Build APK
         working-directory: MesuresPlus
