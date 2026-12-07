@@ -28,29 +28,6 @@ jobs:
       - name: Extract project
         run: unzip MesuresPlus-projet-Android-1.zip
 
-      - name: Fix Java and Kotlin compatibility
-        working-directory: MesuresPlus
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path("app/build.gradle.kts")
-          s = p.read_text()
-          s = s.replace(
-              '    defaultConfig {',
-              '''    compileOptions {
-                  sourceCompatibility = JavaVersion.VERSION_17
-                  targetCompatibility = JavaVersion.VERSION_17
-              }
-
-              kotlinOptions {
-                  jvmTarget = "17"
-              }
-
-              defaultConfig {'''
-          )
-          p.write_text(s)
-          PY
-
       - name: Build APK
         working-directory: MesuresPlus
         run: gradle --no-daemon assembleDebug
